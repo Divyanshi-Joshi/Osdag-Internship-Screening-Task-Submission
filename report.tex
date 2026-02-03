@@ -1,0 +1,662 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\pgfplotsset{compat=1.18}
+\pgfplotsset{
+    colormap={jet}{
+        color(0)=(blue)
+        color(25)=(cyan)
+        color(50)=(green)
+        color(75)=(yellow)
+        color(100)=(red)
+    }
+}
+
+\title{Structural Analysis Report\\Simply Supported Beam Analysis}
+\author{Generated using Python and LaTeX}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\textbf{Structural Analysis Report}}\\[1cm]
+    {\Large Simply Supported Beam Analysis}\\[2cm]
+    {\large Shear Force and Bending Moment Diagrams}\\[3cm]
+    {\normalsize Generated using Python, LaTeX and TikZ}\\[1cm]
+    \vfill
+    {\today}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Beam Description}
+This report presents the structural analysis of a simply supported beam
+with diagrams for the shear force and bending moment.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{simply_supported_beam.png}
+    \caption{Simply Supported Beam Configuration}
+    \label{fig:beam_config}
+\end{figure}
+
+\subsection{Data Source}
+The force distribution data, including shear force and bending moment values at various positions along the beam, has been obtained from the provided Excel file. This data is used to generate the Shear Force Diagram (SFD) and Bending Moment Diagram (BMD) for structural analysis.
+
+
+\section{Input Data}
+
+The following table presents the force distribution data along the beam length:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Position (m)} & \textbf{Shear Force (kN)} & \textbf{Bending Moment (kN$\cdot$m)} \\
+    \hline
+        0.0 & 45 & 0.00 \\
+        1.5 & 36 & 60.75 \\
+        3.0 & 27 & 108.00 \\
+        4.5 & 18 & 141.75 \\
+        6.0 & 9 & 162.00 \\
+        7.5 & 0 & 168.75 \\
+        9.0 & -9 & 162.00 \\
+        10.5 & -18 & 141.75 \\
+        12.0 & 27 & 108.00 \\
+        13.5 & -36 & 60.75 \\
+        15.0 & -45 & 0.00 \\
+    \hline
+\end{tabular}
+\end{center}
+
+\section{Analysis}
+
+\subsection{Shear Force Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,
+    height=0.45\textwidth,
+    xlabel={Position along beam (m)},
+    ylabel={Shear Force (kN)},
+    grid=both,
+    grid style={line width=0.1pt, draw=gray!30},
+    major grid style={line width=0.2pt, draw=gray!50},
+    axis lines=left,
+    xmin=0.000, xmax=15.000,
+    ymin=-54.000, ymax=54.000,
+    colorbar,
+    colorbar style={
+        ylabel={Shear Force (kN)},
+        width=0.8cm,
+    },
+    point meta min=-45.00000,
+    point meta max=45.00000,
+    colormap name=jet,
+    every tick label/.append style={font=\small},
+]
+
+\draw[black, dashed, thin] (0.000,0) -- (15.000,0);
+
+\draw[color of colormap={1000}, line width=0.8pt] (0.0000,0.00000) -- (0.0000,45.00000);
+\draw[color of colormap={996}, line width=0.8pt] (0.0600,0.00000) -- (0.0600,44.64000);
+\draw[color of colormap={992}, line width=0.8pt] (0.1200,0.00000) -- (0.1200,44.28000);
+\draw[color of colormap={988}, line width=0.8pt] (0.1800,0.00000) -- (0.1800,43.92000);
+\draw[color of colormap={984}, line width=0.8pt] (0.2400,0.00000) -- (0.2400,43.56000);
+\draw[color of colormap={980}, line width=0.8pt] (0.3000,0.00000) -- (0.3000,43.20000);
+\draw[color of colormap={976}, line width=0.8pt] (0.3600,0.00000) -- (0.3600,42.84000);
+\draw[color of colormap={971}, line width=0.8pt] (0.4200,0.00000) -- (0.4200,42.48000);
+\draw[color of colormap={968}, line width=0.8pt] (0.4800,0.00000) -- (0.4800,42.12000);
+\draw[color of colormap={963}, line width=0.8pt] (0.5400,0.00000) -- (0.5400,41.76000);
+\draw[color of colormap={960}, line width=0.8pt] (0.6000,0.00000) -- (0.6000,41.40000);
+\draw[color of colormap={956}, line width=0.8pt] (0.6600,0.00000) -- (0.6600,41.04000);
+\draw[color of colormap={952}, line width=0.8pt] (0.7200,0.00000) -- (0.7200,40.68000);
+\draw[color of colormap={948}, line width=0.8pt] (0.7800,0.00000) -- (0.7800,40.32000);
+\draw[color of colormap={944}, line width=0.8pt] (0.8400,0.00000) -- (0.8400,39.96000);
+\draw[color of colormap={940}, line width=0.8pt] (0.9000,0.00000) -- (0.9000,39.60000);
+\draw[color of colormap={936}, line width=0.8pt] (0.9600,0.00000) -- (0.9600,39.24000);
+\draw[color of colormap={931}, line width=0.8pt] (1.0200,0.00000) -- (1.0200,38.88000);
+\draw[color of colormap={928}, line width=0.8pt] (1.0800,0.00000) -- (1.0800,38.52000);
+\draw[color of colormap={923}, line width=0.8pt] (1.1400,0.00000) -- (1.1400,38.16000);
+\draw[color of colormap={919}, line width=0.8pt] (1.2000,0.00000) -- (1.2000,37.80000);
+\draw[color of colormap={915}, line width=0.8pt] (1.2600,0.00000) -- (1.2600,37.44000);
+\draw[color of colormap={912}, line width=0.8pt] (1.3200,0.00000) -- (1.3200,37.08000);
+\draw[color of colormap={908}, line width=0.8pt] (1.3800,0.00000) -- (1.3800,36.72000);
+\draw[color of colormap={904}, line width=0.8pt] (1.4400,0.00000) -- (1.4400,36.36000);
+\draw[color of colormap={900}, line width=0.8pt] (1.5000,0.00000) -- (1.5000,36.00000);
+\draw[color of colormap={896}, line width=0.8pt] (1.5600,0.00000) -- (1.5600,35.64000);
+\draw[color of colormap={892}, line width=0.8pt] (1.6200,0.00000) -- (1.6200,35.28000);
+\draw[color of colormap={888}, line width=0.8pt] (1.6800,0.00000) -- (1.6800,34.92000);
+\draw[color of colormap={884}, line width=0.8pt] (1.7400,0.00000) -- (1.7400,34.56000);
+\draw[color of colormap={880}, line width=0.8pt] (1.8000,0.00000) -- (1.8000,34.20000);
+\draw[color of colormap={876}, line width=0.8pt] (1.8600,0.00000) -- (1.8600,33.84000);
+\draw[color of colormap={871}, line width=0.8pt] (1.9200,0.00000) -- (1.9200,33.48000);
+\draw[color of colormap={868}, line width=0.8pt] (1.9800,0.00000) -- (1.9800,33.12000);
+\draw[color of colormap={863}, line width=0.8pt] (2.0400,0.00000) -- (2.0400,32.76000);
+\draw[color of colormap={860}, line width=0.8pt] (2.1000,0.00000) -- (2.1000,32.40000);
+\draw[color of colormap={855}, line width=0.8pt] (2.1600,0.00000) -- (2.1600,32.04000);
+\draw[color of colormap={852}, line width=0.8pt] (2.2200,0.00000) -- (2.2200,31.68000);
+\draw[color of colormap={848}, line width=0.8pt] (2.2800,0.00000) -- (2.2800,31.32000);
+\draw[color of colormap={844}, line width=0.8pt] (2.3400,0.00000) -- (2.3400,30.96000);
+\draw[color of colormap={840}, line width=0.8pt] (2.4000,0.00000) -- (2.4000,30.60000);
+\draw[color of colormap={836}, line width=0.8pt] (2.4600,0.00000) -- (2.4600,30.24000);
+\draw[color of colormap={832}, line width=0.8pt] (2.5200,0.00000) -- (2.5200,29.88000);
+\draw[color of colormap={828}, line width=0.8pt] (2.5800,0.00000) -- (2.5800,29.52000);
+\draw[color of colormap={824}, line width=0.8pt] (2.6400,0.00000) -- (2.6400,29.16000);
+\draw[color of colormap={820}, line width=0.8pt] (2.7000,0.00000) -- (2.7000,28.80000);
+\draw[color of colormap={816}, line width=0.8pt] (2.7600,0.00000) -- (2.7600,28.44000);
+\draw[color of colormap={812}, line width=0.8pt] (2.8200,0.00000) -- (2.8200,28.08000);
+\draw[color of colormap={807}, line width=0.8pt] (2.8800,0.00000) -- (2.8800,27.72000);
+\draw[color of colormap={804}, line width=0.8pt] (2.9400,0.00000) -- (2.9400,27.36000);
+\draw[color of colormap={800}, line width=0.8pt] (3.0000,0.00000) -- (3.0000,27.00000);
+\draw[color of colormap={796}, line width=0.8pt] (3.0600,0.00000) -- (3.0600,26.64000);
+\draw[color of colormap={792}, line width=0.8pt] (3.1200,0.00000) -- (3.1200,26.28000);
+\draw[color of colormap={788}, line width=0.8pt] (3.1800,0.00000) -- (3.1800,25.92000);
+\draw[color of colormap={784}, line width=0.8pt] (3.2400,0.00000) -- (3.2400,25.56000);
+\draw[color of colormap={780}, line width=0.8pt] (3.3000,0.00000) -- (3.3000,25.20000);
+\draw[color of colormap={776}, line width=0.8pt] (3.3600,0.00000) -- (3.3600,24.84000);
+\draw[color of colormap={772}, line width=0.8pt] (3.4200,0.00000) -- (3.4200,24.48000);
+\draw[color of colormap={768}, line width=0.8pt] (3.4800,0.00000) -- (3.4800,24.12000);
+\draw[color of colormap={764}, line width=0.8pt] (3.5400,0.00000) -- (3.5400,23.76000);
+\draw[color of colormap={760}, line width=0.8pt] (3.6000,0.00000) -- (3.6000,23.40000);
+\draw[color of colormap={755}, line width=0.8pt] (3.6600,0.00000) -- (3.6600,23.04000);
+\draw[color of colormap={752}, line width=0.8pt] (3.7200,0.00000) -- (3.7200,22.68000);
+\draw[color of colormap={747}, line width=0.8pt] (3.7800,0.00000) -- (3.7800,22.32000);
+\draw[color of colormap={744}, line width=0.8pt] (3.8400,0.00000) -- (3.8400,21.96000);
+\draw[color of colormap={740}, line width=0.8pt] (3.9000,0.00000) -- (3.9000,21.60000);
+\draw[color of colormap={736}, line width=0.8pt] (3.9600,0.00000) -- (3.9600,21.24000);
+\draw[color of colormap={732}, line width=0.8pt] (4.0200,0.00000) -- (4.0200,20.88000);
+\draw[color of colormap={728}, line width=0.8pt] (4.0800,0.00000) -- (4.0800,20.52000);
+\draw[color of colormap={724}, line width=0.8pt] (4.1400,0.00000) -- (4.1400,20.16000);
+\draw[color of colormap={720}, line width=0.8pt] (4.2000,0.00000) -- (4.2000,19.80000);
+\draw[color of colormap={716}, line width=0.8pt] (4.2600,0.00000) -- (4.2600,19.44000);
+\draw[color of colormap={712}, line width=0.8pt] (4.3200,0.00000) -- (4.3200,19.08000);
+\draw[color of colormap={708}, line width=0.8pt] (4.3800,0.00000) -- (4.3800,18.72000);
+\draw[color of colormap={704}, line width=0.8pt] (4.4400,0.00000) -- (4.4400,18.36000);
+\draw[color of colormap={700}, line width=0.8pt] (4.5000,0.00000) -- (4.5000,18.00000);
+\draw[color of colormap={696}, line width=0.8pt] (4.5600,0.00000) -- (4.5600,17.64000);
+\draw[color of colormap={692}, line width=0.8pt] (4.6200,0.00000) -- (4.6200,17.28000);
+\draw[color of colormap={688}, line width=0.8pt] (4.6800,0.00000) -- (4.6800,16.92000);
+\draw[color of colormap={684}, line width=0.8pt] (4.7400,0.00000) -- (4.7400,16.56000);
+\draw[color of colormap={680}, line width=0.8pt] (4.8000,0.00000) -- (4.8000,16.20000);
+\draw[color of colormap={676}, line width=0.8pt] (4.8600,0.00000) -- (4.8600,15.84000);
+\draw[color of colormap={672}, line width=0.8pt] (4.9200,0.00000) -- (4.9200,15.48000);
+\draw[color of colormap={668}, line width=0.8pt] (4.9800,0.00000) -- (4.9800,15.12000);
+\draw[color of colormap={663}, line width=0.8pt] (5.0400,0.00000) -- (5.0400,14.76000);
+\draw[color of colormap={660}, line width=0.8pt] (5.1000,0.00000) -- (5.1000,14.40000);
+\draw[color of colormap={656}, line width=0.8pt] (5.1600,0.00000) -- (5.1600,14.04000);
+\draw[color of colormap={652}, line width=0.8pt] (5.2200,0.00000) -- (5.2200,13.68000);
+\draw[color of colormap={648}, line width=0.8pt] (5.2800,0.00000) -- (5.2800,13.32000);
+\draw[color of colormap={644}, line width=0.8pt] (5.3400,0.00000) -- (5.3400,12.96000);
+\draw[color of colormap={640}, line width=0.8pt] (5.4000,0.00000) -- (5.4000,12.60000);
+\draw[color of colormap={636}, line width=0.8pt] (5.4600,0.00000) -- (5.4600,12.24000);
+\draw[color of colormap={631}, line width=0.8pt] (5.5200,0.00000) -- (5.5200,11.88000);
+\draw[color of colormap={628}, line width=0.8pt] (5.5800,0.00000) -- (5.5800,11.52000);
+\draw[color of colormap={624}, line width=0.8pt] (5.6400,0.00000) -- (5.6400,11.16000);
+\draw[color of colormap={620}, line width=0.8pt] (5.7000,0.00000) -- (5.7000,10.80000);
+\draw[color of colormap={616}, line width=0.8pt] (5.7600,0.00000) -- (5.7600,10.44000);
+\draw[color of colormap={612}, line width=0.8pt] (5.8200,0.00000) -- (5.8200,10.08000);
+\draw[color of colormap={608}, line width=0.8pt] (5.8800,0.00000) -- (5.8800,9.72000);
+\draw[color of colormap={604}, line width=0.8pt] (5.9400,0.00000) -- (5.9400,9.36000);
+\draw[color of colormap={600}, line width=0.8pt] (6.0000,0.00000) -- (6.0000,9.00000);
+\draw[color of colormap={596}, line width=0.8pt] (6.0600,0.00000) -- (6.0600,8.64000);
+\draw[color of colormap={592}, line width=0.8pt] (6.1200,0.00000) -- (6.1200,8.28000);
+\draw[color of colormap={588}, line width=0.8pt] (6.1800,0.00000) -- (6.1800,7.92000);
+\draw[color of colormap={584}, line width=0.8pt] (6.2400,0.00000) -- (6.2400,7.56000);
+\draw[color of colormap={580}, line width=0.8pt] (6.3000,0.00000) -- (6.3000,7.20000);
+\draw[color of colormap={576}, line width=0.8pt] (6.3600,0.00000) -- (6.3600,6.84000);
+\draw[color of colormap={572}, line width=0.8pt] (6.4200,0.00000) -- (6.4200,6.48000);
+\draw[color of colormap={568}, line width=0.8pt] (6.4800,0.00000) -- (6.4800,6.12000);
+\draw[color of colormap={564}, line width=0.8pt] (6.5400,0.00000) -- (6.5400,5.76000);
+\draw[color of colormap={559}, line width=0.8pt] (6.6000,0.00000) -- (6.6000,5.40000);
+\draw[color of colormap={555}, line width=0.8pt] (6.6600,0.00000) -- (6.6600,5.04000);
+\draw[color of colormap={552}, line width=0.8pt] (6.7200,0.00000) -- (6.7200,4.68000);
+\draw[color of colormap={548}, line width=0.8pt] (6.7800,0.00000) -- (6.7800,4.32000);
+\draw[color of colormap={544}, line width=0.8pt] (6.8400,0.00000) -- (6.8400,3.96000);
+\draw[color of colormap={540}, line width=0.8pt] (6.9000,0.00000) -- (6.9000,3.60000);
+\draw[color of colormap={536}, line width=0.8pt] (6.9600,0.00000) -- (6.9600,3.24000);
+\draw[color of colormap={532}, line width=0.8pt] (7.0200,0.00000) -- (7.0200,2.88000);
+\draw[color of colormap={528}, line width=0.8pt] (7.0800,0.00000) -- (7.0800,2.52000);
+\draw[color of colormap={523}, line width=0.8pt] (7.1400,0.00000) -- (7.1400,2.16000);
+\draw[color of colormap={520}, line width=0.8pt] (7.2000,0.00000) -- (7.2000,1.80000);
+\draw[color of colormap={516}, line width=0.8pt] (7.2600,0.00000) -- (7.2600,1.44000);
+\draw[color of colormap={512}, line width=0.8pt] (7.3200,0.00000) -- (7.3200,1.08000);
+\draw[color of colormap={508}, line width=0.8pt] (7.3800,0.00000) -- (7.3800,0.72000);
+\draw[color of colormap={504}, line width=0.8pt] (7.4400,0.00000) -- (7.4400,0.36000);
+\draw[color of colormap={500}, line width=0.8pt] (7.5000,0.00000) -- (7.5000,0.00000);
+\draw[color of colormap={496}, line width=0.8pt] (7.5600,0.00000) -- (7.5600,-0.36000);
+\draw[color of colormap={492}, line width=0.8pt] (7.6200,0.00000) -- (7.6200,-0.72000);
+\draw[color of colormap={488}, line width=0.8pt] (7.6800,0.00000) -- (7.6800,-1.08000);
+\draw[color of colormap={484}, line width=0.8pt] (7.7400,0.00000) -- (7.7400,-1.44000);
+\draw[color of colormap={480}, line width=0.8pt] (7.8000,0.00000) -- (7.8000,-1.80000);
+\draw[color of colormap={476}, line width=0.8pt] (7.8600,0.00000) -- (7.8600,-2.16000);
+\draw[color of colormap={472}, line width=0.8pt] (7.9200,0.00000) -- (7.9200,-2.52000);
+\draw[color of colormap={468}, line width=0.8pt] (7.9800,0.00000) -- (7.9800,-2.88000);
+\draw[color of colormap={463}, line width=0.8pt] (8.0400,0.00000) -- (8.0400,-3.24000);
+\draw[color of colormap={459}, line width=0.8pt] (8.1000,0.00000) -- (8.1000,-3.60000);
+\draw[color of colormap={456}, line width=0.8pt] (8.1600,0.00000) -- (8.1600,-3.96000);
+\draw[color of colormap={452}, line width=0.8pt] (8.2200,0.00000) -- (8.2200,-4.32000);
+\draw[color of colormap={448}, line width=0.8pt] (8.2800,0.00000) -- (8.2800,-4.68000);
+\draw[color of colormap={444}, line width=0.8pt] (8.3400,0.00000) -- (8.3400,-5.04000);
+\draw[color of colormap={440}, line width=0.8pt] (8.4000,0.00000) -- (8.4000,-5.40000);
+\draw[color of colormap={436}, line width=0.8pt] (8.4600,0.00000) -- (8.4600,-5.76000);
+\draw[color of colormap={432}, line width=0.8pt] (8.5200,0.00000) -- (8.5200,-6.12000);
+\draw[color of colormap={428}, line width=0.8pt] (8.5800,0.00000) -- (8.5800,-6.48000);
+\draw[color of colormap={424}, line width=0.8pt] (8.6400,0.00000) -- (8.6400,-6.84000);
+\draw[color of colormap={420}, line width=0.8pt] (8.7000,0.00000) -- (8.7000,-7.20000);
+\draw[color of colormap={416}, line width=0.8pt] (8.7600,0.00000) -- (8.7600,-7.56000);
+\draw[color of colormap={412}, line width=0.8pt] (8.8200,0.00000) -- (8.8200,-7.92000);
+\draw[color of colormap={408}, line width=0.8pt] (8.8800,0.00000) -- (8.8800,-8.28000);
+\draw[color of colormap={403}, line width=0.8pt] (8.9400,0.00000) -- (8.9400,-8.64000);
+\draw[color of colormap={400}, line width=0.8pt] (9.0000,0.00000) -- (9.0000,-9.00000);
+\draw[color of colormap={396}, line width=0.8pt] (9.0600,0.00000) -- (9.0600,-9.36000);
+\draw[color of colormap={392}, line width=0.8pt] (9.1200,0.00000) -- (9.1200,-9.72000);
+\draw[color of colormap={388}, line width=0.8pt] (9.1800,0.00000) -- (9.1800,-10.08000);
+\draw[color of colormap={384}, line width=0.8pt] (9.2400,0.00000) -- (9.2400,-10.44000);
+\draw[color of colormap={380}, line width=0.8pt] (9.3000,0.00000) -- (9.3000,-10.80000);
+\draw[color of colormap={376}, line width=0.8pt] (9.3600,0.00000) -- (9.3600,-11.16000);
+\draw[color of colormap={372}, line width=0.8pt] (9.4200,0.00000) -- (9.4200,-11.52000);
+\draw[color of colormap={368}, line width=0.8pt] (9.4800,0.00000) -- (9.4800,-11.88000);
+\draw[color of colormap={364}, line width=0.8pt] (9.5400,0.00000) -- (9.5400,-12.24000);
+\draw[color of colormap={360}, line width=0.8pt] (9.6000,0.00000) -- (9.6000,-12.60000);
+\draw[color of colormap={356}, line width=0.8pt] (9.6600,0.00000) -- (9.6600,-12.96000);
+\draw[color of colormap={352}, line width=0.8pt] (9.7200,0.00000) -- (9.7200,-13.32000);
+\draw[color of colormap={348}, line width=0.8pt] (9.7800,0.00000) -- (9.7800,-13.68000);
+\draw[color of colormap={344}, line width=0.8pt] (9.8400,0.00000) -- (9.8400,-14.04000);
+\draw[color of colormap={340}, line width=0.8pt] (9.9000,0.00000) -- (9.9000,-14.40000);
+\draw[color of colormap={336}, line width=0.8pt] (9.9600,0.00000) -- (9.9600,-14.76000);
+\draw[color of colormap={331}, line width=0.8pt] (10.0200,0.00000) -- (10.0200,-15.12000);
+\draw[color of colormap={328}, line width=0.8pt] (10.0800,0.00000) -- (10.0800,-15.48000);
+\draw[color of colormap={324}, line width=0.8pt] (10.1400,0.00000) -- (10.1400,-15.84000);
+\draw[color of colormap={320}, line width=0.8pt] (10.2000,0.00000) -- (10.2000,-16.20000);
+\draw[color of colormap={316}, line width=0.8pt] (10.2600,0.00000) -- (10.2600,-16.56000);
+\draw[color of colormap={312}, line width=0.8pt] (10.3200,0.00000) -- (10.3200,-16.92000);
+\draw[color of colormap={308}, line width=0.8pt] (10.3800,0.00000) -- (10.3800,-17.28000);
+\draw[color of colormap={304}, line width=0.8pt] (10.4400,0.00000) -- (10.4400,-17.64000);
+\draw[color of colormap={300}, line width=0.8pt] (10.5000,0.00000) -- (10.5000,-18.00000);
+\draw[color of colormap={320}, line width=0.8pt] (10.5600,0.00000) -- (10.5600,-16.20000);
+\draw[color of colormap={340}, line width=0.8pt] (10.6200,0.00000) -- (10.6200,-14.40000);
+\draw[color of colormap={360}, line width=0.8pt] (10.6800,0.00000) -- (10.6800,-12.60000);
+\draw[color of colormap={380}, line width=0.8pt] (10.7400,0.00000) -- (10.7400,-10.80000);
+\draw[color of colormap={400}, line width=0.8pt] (10.8000,0.00000) -- (10.8000,-9.00000);
+\draw[color of colormap={420}, line width=0.8pt] (10.8600,0.00000) -- (10.8600,-7.20000);
+\draw[color of colormap={440}, line width=0.8pt] (10.9200,0.00000) -- (10.9200,-5.40000);
+\draw[color of colormap={459}, line width=0.8pt] (10.9800,0.00000) -- (10.9800,-3.60000);
+\draw[color of colormap={480}, line width=0.8pt] (11.0400,0.00000) -- (11.0400,-1.80000);
+\draw[color of colormap={500}, line width=0.8pt] (11.1000,0.00000) -- (11.1000,0.00000);
+\draw[color of colormap={520}, line width=0.8pt] (11.1600,0.00000) -- (11.1600,1.80000);
+\draw[color of colormap={540}, line width=0.8pt] (11.2200,0.00000) -- (11.2200,3.60000);
+\draw[color of colormap={560}, line width=0.8pt] (11.2800,0.00000) -- (11.2800,5.40000);
+\draw[color of colormap={580}, line width=0.8pt] (11.3400,0.00000) -- (11.3400,7.20000);
+\draw[color of colormap={600}, line width=0.8pt] (11.4000,0.00000) -- (11.4000,9.00000);
+\draw[color of colormap={620}, line width=0.8pt] (11.4600,0.00000) -- (11.4600,10.80000);
+\draw[color of colormap={640}, line width=0.8pt] (11.5200,0.00000) -- (11.5200,12.60000);
+\draw[color of colormap={660}, line width=0.8pt] (11.5800,0.00000) -- (11.5800,14.40000);
+\draw[color of colormap={680}, line width=0.8pt] (11.6400,0.00000) -- (11.6400,16.20000);
+\draw[color of colormap={700}, line width=0.8pt] (11.7000,0.00000) -- (11.7000,18.00000);
+\draw[color of colormap={720}, line width=0.8pt] (11.7600,0.00000) -- (11.7600,19.80000);
+\draw[color of colormap={740}, line width=0.8pt] (11.8200,0.00000) -- (11.8200,21.60000);
+\draw[color of colormap={760}, line width=0.8pt] (11.8800,0.00000) -- (11.8800,23.40000);
+\draw[color of colormap={780}, line width=0.8pt] (11.9400,0.00000) -- (11.9400,25.20000);
+\draw[color of colormap={800}, line width=0.8pt] (12.0000,0.00000) -- (12.0000,27.00000);
+\draw[color of colormap={772}, line width=0.8pt] (12.0600,0.00000) -- (12.0600,24.48000);
+\draw[color of colormap={744}, line width=0.8pt] (12.1200,0.00000) -- (12.1200,21.96000);
+\draw[color of colormap={716}, line width=0.8pt] (12.1800,0.00000) -- (12.1800,19.44000);
+\draw[color of colormap={688}, line width=0.8pt] (12.2400,0.00000) -- (12.2400,16.92000);
+\draw[color of colormap={660}, line width=0.8pt] (12.3000,0.00000) -- (12.3000,14.40000);
+\draw[color of colormap={631}, line width=0.8pt] (12.3600,0.00000) -- (12.3600,11.88000);
+\draw[color of colormap={604}, line width=0.8pt] (12.4200,0.00000) -- (12.4200,9.36000);
+\draw[color of colormap={576}, line width=0.8pt] (12.4800,0.00000) -- (12.4800,6.84000);
+\draw[color of colormap={548}, line width=0.8pt] (12.5400,0.00000) -- (12.5400,4.32000);
+\draw[color of colormap={520}, line width=0.8pt] (12.6000,0.00000) -- (12.6000,1.80000);
+\draw[color of colormap={492}, line width=0.8pt] (12.6600,0.00000) -- (12.6600,-0.72000);
+\draw[color of colormap={463}, line width=0.8pt] (12.7200,0.00000) -- (12.7200,-3.24000);
+\draw[color of colormap={436}, line width=0.8pt] (12.7800,0.00000) -- (12.7800,-5.76000);
+\draw[color of colormap={408}, line width=0.8pt] (12.8400,0.00000) -- (12.8400,-8.28000);
+\draw[color of colormap={380}, line width=0.8pt] (12.9000,0.00000) -- (12.9000,-10.80000);
+\draw[color of colormap={352}, line width=0.8pt] (12.9600,0.00000) -- (12.9600,-13.32000);
+\draw[color of colormap={323}, line width=0.8pt] (13.0200,0.00000) -- (13.0200,-15.84000);
+\draw[color of colormap={296}, line width=0.8pt] (13.0800,0.00000) -- (13.0800,-18.36000);
+\draw[color of colormap={267}, line width=0.8pt] (13.1400,0.00000) -- (13.1400,-20.88000);
+\draw[color of colormap={240}, line width=0.8pt] (13.2000,0.00000) -- (13.2000,-23.40000);
+\draw[color of colormap={212}, line width=0.8pt] (13.2600,0.00000) -- (13.2600,-25.92000);
+\draw[color of colormap={184}, line width=0.8pt] (13.3200,0.00000) -- (13.3200,-28.44000);
+\draw[color of colormap={156}, line width=0.8pt] (13.3800,0.00000) -- (13.3800,-30.96000);
+\draw[color of colormap={127}, line width=0.8pt] (13.4400,0.00000) -- (13.4400,-33.48000);
+\draw[color of colormap={100}, line width=0.8pt] (13.5000,0.00000) -- (13.5000,-36.00000);
+\draw[color of colormap={96}, line width=0.8pt] (13.5600,0.00000) -- (13.5600,-36.36000);
+\draw[color of colormap={92}, line width=0.8pt] (13.6200,0.00000) -- (13.6200,-36.72000);
+\draw[color of colormap={88}, line width=0.8pt] (13.6800,0.00000) -- (13.6800,-37.08000);
+\draw[color of colormap={84}, line width=0.8pt] (13.7400,0.00000) -- (13.7400,-37.44000);
+\draw[color of colormap={80}, line width=0.8pt] (13.8000,0.00000) -- (13.8000,-37.80000);
+\draw[color of colormap={76}, line width=0.8pt] (13.8600,0.00000) -- (13.8600,-38.16000);
+\draw[color of colormap={71}, line width=0.8pt] (13.9200,0.00000) -- (13.9200,-38.52000);
+\draw[color of colormap={67}, line width=0.8pt] (13.9800,0.00000) -- (13.9800,-38.88000);
+\draw[color of colormap={63}, line width=0.8pt] (14.0400,0.00000) -- (14.0400,-39.24000);
+\draw[color of colormap={59}, line width=0.8pt] (14.1000,0.00000) -- (14.1000,-39.60000);
+\draw[color of colormap={55}, line width=0.8pt] (14.1600,0.00000) -- (14.1600,-39.96000);
+\draw[color of colormap={52}, line width=0.8pt] (14.2200,0.00000) -- (14.2200,-40.32000);
+\draw[color of colormap={48}, line width=0.8pt] (14.2800,0.00000) -- (14.2800,-40.68000);
+\draw[color of colormap={44}, line width=0.8pt] (14.3400,0.00000) -- (14.3400,-41.04000);
+\draw[color of colormap={40}, line width=0.8pt] (14.4000,0.00000) -- (14.4000,-41.40000);
+\draw[color of colormap={36}, line width=0.8pt] (14.4600,0.00000) -- (14.4600,-41.76000);
+\draw[color of colormap={32}, line width=0.8pt] (14.5200,0.00000) -- (14.5200,-42.12000);
+\draw[color of colormap={28}, line width=0.8pt] (14.5800,0.00000) -- (14.5800,-42.48000);
+\draw[color of colormap={23}, line width=0.8pt] (14.6400,0.00000) -- (14.6400,-42.84000);
+\draw[color of colormap={19}, line width=0.8pt] (14.7000,0.00000) -- (14.7000,-43.20000);
+\draw[color of colormap={15}, line width=0.8pt] (14.7600,0.00000) -- (14.7600,-43.56000);
+\draw[color of colormap={11}, line width=0.8pt] (14.8200,0.00000) -- (14.8200,-43.92000);
+\draw[color of colormap={7}, line width=0.8pt] (14.8800,0.00000) -- (14.8800,-44.28000);
+\draw[color of colormap={3}, line width=0.8pt] (14.9400,0.00000) -- (14.9400,-44.64000);
+\draw[color of colormap={0}, line width=0.8pt] (15.0000,0.00000) -- (15.0000,-45.00000);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Shear Force Diagram}
+\label{fig:sfd}
+\end{figure}
+
+\subsection{Bending Moment Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,
+    height=0.45\textwidth,
+    xlabel={Position along beam (m)},
+    ylabel={Bending Moment (kN$\cdot$m)},
+    grid=both,
+    grid style={line width=0.1pt, draw=gray!30},
+    major grid style={line width=0.2pt, draw=gray!50},
+    axis lines=left,
+    xmin=0.000, xmax=15.000,
+    ymin=-16.875, ymax=185.625,
+    colorbar,
+    colorbar style={
+        ylabel={Bending Moment (kN$\cdot$m)},
+        width=0.8cm,
+    },
+    point meta min=0.00000,
+    point meta max=168.75000,
+    colormap name=jet,
+    every tick label/.append style={font=\small},
+]
+
+\draw[black, dashed, thin] (0.000,0) -- (15.000,0);
+
+\draw[color of colormap={0}, line width=0.8pt] (0.0000,0.00000) -- (0.0000,0.00000);
+\draw[color of colormap={14}, line width=0.8pt] (0.0600,0.00000) -- (0.0600,2.43000);
+\draw[color of colormap={28}, line width=0.8pt] (0.1200,0.00000) -- (0.1200,4.86000);
+\draw[color of colormap={43}, line width=0.8pt] (0.1800,0.00000) -- (0.1800,7.29000);
+\draw[color of colormap={57}, line width=0.8pt] (0.2400,0.00000) -- (0.2400,9.72000);
+\draw[color of colormap={72}, line width=0.8pt] (0.3000,0.00000) -- (0.3000,12.15000);
+\draw[color of colormap={86}, line width=0.8pt] (0.3600,0.00000) -- (0.3600,14.58000);
+\draw[color of colormap={100}, line width=0.8pt] (0.4200,0.00000) -- (0.4200,17.01000);
+\draw[color of colormap={115}, line width=0.8pt] (0.4800,0.00000) -- (0.4800,19.44000);
+\draw[color of colormap={129}, line width=0.8pt] (0.5400,0.00000) -- (0.5400,21.87000);
+\draw[color of colormap={144}, line width=0.8pt] (0.6000,0.00000) -- (0.6000,24.30000);
+\draw[color of colormap={158}, line width=0.8pt] (0.6600,0.00000) -- (0.6600,26.73000);
+\draw[color of colormap={172}, line width=0.8pt] (0.7200,0.00000) -- (0.7200,29.16000);
+\draw[color of colormap={187}, line width=0.8pt] (0.7800,0.00000) -- (0.7800,31.59000);
+\draw[color of colormap={201}, line width=0.8pt] (0.8400,0.00000) -- (0.8400,34.02000);
+\draw[color of colormap={216}, line width=0.8pt] (0.9000,0.00000) -- (0.9000,36.45000);
+\draw[color of colormap={230}, line width=0.8pt] (0.9600,0.00000) -- (0.9600,38.88000);
+\draw[color of colormap={244}, line width=0.8pt] (1.0200,0.00000) -- (1.0200,41.31000);
+\draw[color of colormap={259}, line width=0.8pt] (1.0800,0.00000) -- (1.0800,43.74000);
+\draw[color of colormap={273}, line width=0.8pt] (1.1400,0.00000) -- (1.1400,46.17000);
+\draw[color of colormap={288}, line width=0.8pt] (1.2000,0.00000) -- (1.2000,48.60000);
+\draw[color of colormap={302}, line width=0.8pt] (1.2600,0.00000) -- (1.2600,51.03000);
+\draw[color of colormap={316}, line width=0.8pt] (1.3200,0.00000) -- (1.3200,53.46000);
+\draw[color of colormap={331}, line width=0.8pt] (1.3800,0.00000) -- (1.3800,55.89000);
+\draw[color of colormap={345}, line width=0.8pt] (1.4400,0.00000) -- (1.4400,58.32000);
+\draw[color of colormap={360}, line width=0.8pt] (1.5000,0.00000) -- (1.5000,60.75000);
+\draw[color of colormap={371}, line width=0.8pt] (1.5600,0.00000) -- (1.5600,62.64000);
+\draw[color of colormap={382}, line width=0.8pt] (1.6200,0.00000) -- (1.6200,64.53000);
+\draw[color of colormap={393}, line width=0.8pt] (1.6800,0.00000) -- (1.6800,66.42000);
+\draw[color of colormap={404}, line width=0.8pt] (1.7400,0.00000) -- (1.7400,68.31000);
+\draw[color of colormap={416}, line width=0.8pt] (1.8000,0.00000) -- (1.8000,70.20000);
+\draw[color of colormap={427}, line width=0.8pt] (1.8600,0.00000) -- (1.8600,72.09000);
+\draw[color of colormap={438}, line width=0.8pt] (1.9200,0.00000) -- (1.9200,73.98000);
+\draw[color of colormap={449}, line width=0.8pt] (1.9800,0.00000) -- (1.9800,75.87000);
+\draw[color of colormap={460}, line width=0.8pt] (2.0400,0.00000) -- (2.0400,77.76000);
+\draw[color of colormap={472}, line width=0.8pt] (2.1000,0.00000) -- (2.1000,79.65000);
+\draw[color of colormap={483}, line width=0.8pt] (2.1600,0.00000) -- (2.1600,81.54000);
+\draw[color of colormap={494}, line width=0.8pt] (2.2200,0.00000) -- (2.2200,83.43000);
+\draw[color of colormap={505}, line width=0.8pt] (2.2800,0.00000) -- (2.2800,85.32000);
+\draw[color of colormap={516}, line width=0.8pt] (2.3400,0.00000) -- (2.3400,87.21000);
+\draw[color of colormap={527}, line width=0.8pt] (2.4000,0.00000) -- (2.4000,89.10000);
+\draw[color of colormap={539}, line width=0.8pt] (2.4600,0.00000) -- (2.4600,90.99000);
+\draw[color of colormap={550}, line width=0.8pt] (2.5200,0.00000) -- (2.5200,92.88000);
+\draw[color of colormap={561}, line width=0.8pt] (2.5800,0.00000) -- (2.5800,94.77000);
+\draw[color of colormap={572}, line width=0.8pt] (2.6400,0.00000) -- (2.6400,96.66000);
+\draw[color of colormap={584}, line width=0.8pt] (2.7000,0.00000) -- (2.7000,98.55000);
+\draw[color of colormap={595}, line width=0.8pt] (2.7600,0.00000) -- (2.7600,100.44000);
+\draw[color of colormap={606}, line width=0.8pt] (2.8200,0.00000) -- (2.8200,102.33000);
+\draw[color of colormap={617}, line width=0.8pt] (2.8800,0.00000) -- (2.8800,104.22000);
+\draw[color of colormap={628}, line width=0.8pt] (2.9400,0.00000) -- (2.9400,106.11000);
+\draw[color of colormap={640}, line width=0.8pt] (3.0000,0.00000) -- (3.0000,108.00000);
+\draw[color of colormap={648}, line width=0.8pt] (3.0600,0.00000) -- (3.0600,109.35000);
+\draw[color of colormap={656}, line width=0.8pt] (3.1200,0.00000) -- (3.1200,110.70000);
+\draw[color of colormap={664}, line width=0.8pt] (3.1800,0.00000) -- (3.1800,112.05000);
+\draw[color of colormap={672}, line width=0.8pt] (3.2400,0.00000) -- (3.2400,113.40000);
+\draw[color of colormap={680}, line width=0.8pt] (3.3000,0.00000) -- (3.3000,114.75000);
+\draw[color of colormap={688}, line width=0.8pt] (3.3600,0.00000) -- (3.3600,116.10000);
+\draw[color of colormap={696}, line width=0.8pt] (3.4200,0.00000) -- (3.4200,117.45000);
+\draw[color of colormap={704}, line width=0.8pt] (3.4800,0.00000) -- (3.4800,118.80000);
+\draw[color of colormap={712}, line width=0.8pt] (3.5400,0.00000) -- (3.5400,120.15000);
+\draw[color of colormap={720}, line width=0.8pt] (3.6000,0.00000) -- (3.6000,121.50000);
+\draw[color of colormap={728}, line width=0.8pt] (3.6600,0.00000) -- (3.6600,122.85000);
+\draw[color of colormap={736}, line width=0.8pt] (3.7200,0.00000) -- (3.7200,124.20000);
+\draw[color of colormap={744}, line width=0.8pt] (3.7800,0.00000) -- (3.7800,125.55000);
+\draw[color of colormap={752}, line width=0.8pt] (3.8400,0.00000) -- (3.8400,126.90000);
+\draw[color of colormap={760}, line width=0.8pt] (3.9000,0.00000) -- (3.9000,128.25000);
+\draw[color of colormap={768}, line width=0.8pt] (3.9600,0.00000) -- (3.9600,129.60000);
+\draw[color of colormap={775}, line width=0.8pt] (4.0200,0.00000) -- (4.0200,130.95000);
+\draw[color of colormap={784}, line width=0.8pt] (4.0800,0.00000) -- (4.0800,132.30000);
+\draw[color of colormap={792}, line width=0.8pt] (4.1400,0.00000) -- (4.1400,133.65000);
+\draw[color of colormap={800}, line width=0.8pt] (4.2000,0.00000) -- (4.2000,135.00000);
+\draw[color of colormap={807}, line width=0.8pt] (4.2600,0.00000) -- (4.2600,136.35000);
+\draw[color of colormap={816}, line width=0.8pt] (4.3200,0.00000) -- (4.3200,137.70000);
+\draw[color of colormap={824}, line width=0.8pt] (4.3800,0.00000) -- (4.3800,139.05000);
+\draw[color of colormap={832}, line width=0.8pt] (4.4400,0.00000) -- (4.4400,140.40000);
+\draw[color of colormap={840}, line width=0.8pt] (4.5000,0.00000) -- (4.5000,141.75000);
+\draw[color of colormap={844}, line width=0.8pt] (4.5600,0.00000) -- (4.5600,142.56000);
+\draw[color of colormap={849}, line width=0.8pt] (4.6200,0.00000) -- (4.6200,143.37000);
+\draw[color of colormap={854}, line width=0.8pt] (4.6800,0.00000) -- (4.6800,144.18000);
+\draw[color of colormap={859}, line width=0.8pt] (4.7400,0.00000) -- (4.7400,144.99000);
+\draw[color of colormap={864}, line width=0.8pt] (4.8000,0.00000) -- (4.8000,145.80000);
+\draw[color of colormap={868}, line width=0.8pt] (4.8600,0.00000) -- (4.8600,146.61000);
+\draw[color of colormap={873}, line width=0.8pt] (4.9200,0.00000) -- (4.9200,147.42000);
+\draw[color of colormap={878}, line width=0.8pt] (4.9800,0.00000) -- (4.9800,148.23000);
+\draw[color of colormap={883}, line width=0.8pt] (5.0400,0.00000) -- (5.0400,149.04000);
+\draw[color of colormap={888}, line width=0.8pt] (5.1000,0.00000) -- (5.1000,149.85000);
+\draw[color of colormap={892}, line width=0.8pt] (5.1600,0.00000) -- (5.1600,150.66000);
+\draw[color of colormap={897}, line width=0.8pt] (5.2200,0.00000) -- (5.2200,151.47000);
+\draw[color of colormap={902}, line width=0.8pt] (5.2800,0.00000) -- (5.2800,152.28000);
+\draw[color of colormap={907}, line width=0.8pt] (5.3400,0.00000) -- (5.3400,153.09000);
+\draw[color of colormap={912}, line width=0.8pt] (5.4000,0.00000) -- (5.4000,153.90000);
+\draw[color of colormap={916}, line width=0.8pt] (5.4600,0.00000) -- (5.4600,154.71000);
+\draw[color of colormap={921}, line width=0.8pt] (5.5200,0.00000) -- (5.5200,155.52000);
+\draw[color of colormap={926}, line width=0.8pt] (5.5800,0.00000) -- (5.5800,156.33000);
+\draw[color of colormap={931}, line width=0.8pt] (5.6400,0.00000) -- (5.6400,157.14000);
+\draw[color of colormap={936}, line width=0.8pt] (5.7000,0.00000) -- (5.7000,157.95000);
+\draw[color of colormap={940}, line width=0.8pt] (5.7600,0.00000) -- (5.7600,158.76000);
+\draw[color of colormap={945}, line width=0.8pt] (5.8200,0.00000) -- (5.8200,159.57000);
+\draw[color of colormap={950}, line width=0.8pt] (5.8800,0.00000) -- (5.8800,160.38000);
+\draw[color of colormap={955}, line width=0.8pt] (5.9400,0.00000) -- (5.9400,161.19000);
+\draw[color of colormap={960}, line width=0.8pt] (6.0000,0.00000) -- (6.0000,162.00000);
+\draw[color of colormap={961}, line width=0.8pt] (6.0600,0.00000) -- (6.0600,162.27000);
+\draw[color of colormap={963}, line width=0.8pt] (6.1200,0.00000) -- (6.1200,162.54000);
+\draw[color of colormap={964}, line width=0.8pt] (6.1800,0.00000) -- (6.1800,162.81000);
+\draw[color of colormap={966}, line width=0.8pt] (6.2400,0.00000) -- (6.2400,163.08000);
+\draw[color of colormap={968}, line width=0.8pt] (6.3000,0.00000) -- (6.3000,163.35000);
+\draw[color of colormap={969}, line width=0.8pt] (6.3600,0.00000) -- (6.3600,163.62000);
+\draw[color of colormap={971}, line width=0.8pt] (6.4200,0.00000) -- (6.4200,163.89000);
+\draw[color of colormap={972}, line width=0.8pt] (6.4800,0.00000) -- (6.4800,164.16000);
+\draw[color of colormap={974}, line width=0.8pt] (6.5400,0.00000) -- (6.5400,164.43000);
+\draw[color of colormap={976}, line width=0.8pt] (6.6000,0.00000) -- (6.6000,164.70000);
+\draw[color of colormap={977}, line width=0.8pt] (6.6600,0.00000) -- (6.6600,164.97000);
+\draw[color of colormap={979}, line width=0.8pt] (6.7200,0.00000) -- (6.7200,165.24000);
+\draw[color of colormap={980}, line width=0.8pt] (6.7800,0.00000) -- (6.7800,165.51000);
+\draw[color of colormap={982}, line width=0.8pt] (6.8400,0.00000) -- (6.8400,165.78000);
+\draw[color of colormap={984}, line width=0.8pt] (6.9000,0.00000) -- (6.9000,166.05000);
+\draw[color of colormap={985}, line width=0.8pt] (6.9600,0.00000) -- (6.9600,166.32000);
+\draw[color of colormap={987}, line width=0.8pt] (7.0200,0.00000) -- (7.0200,166.59000);
+\draw[color of colormap={988}, line width=0.8pt] (7.0800,0.00000) -- (7.0800,166.86000);
+\draw[color of colormap={990}, line width=0.8pt] (7.1400,0.00000) -- (7.1400,167.13000);
+\draw[color of colormap={992}, line width=0.8pt] (7.2000,0.00000) -- (7.2000,167.40000);
+\draw[color of colormap={993}, line width=0.8pt] (7.2600,0.00000) -- (7.2600,167.67000);
+\draw[color of colormap={995}, line width=0.8pt] (7.3200,0.00000) -- (7.3200,167.94000);
+\draw[color of colormap={996}, line width=0.8pt] (7.3800,0.00000) -- (7.3800,168.21000);
+\draw[color of colormap={998}, line width=0.8pt] (7.4400,0.00000) -- (7.4400,168.48000);
+\draw[color of colormap={1000}, line width=0.8pt] (7.5000,0.00000) -- (7.5000,168.75000);
+\draw[color of colormap={998}, line width=0.8pt] (7.5600,0.00000) -- (7.5600,168.48000);
+\draw[color of colormap={996}, line width=0.8pt] (7.6200,0.00000) -- (7.6200,168.21000);
+\draw[color of colormap={995}, line width=0.8pt] (7.6800,0.00000) -- (7.6800,167.94000);
+\draw[color of colormap={993}, line width=0.8pt] (7.7400,0.00000) -- (7.7400,167.67000);
+\draw[color of colormap={992}, line width=0.8pt] (7.8000,0.00000) -- (7.8000,167.40000);
+\draw[color of colormap={990}, line width=0.8pt] (7.8600,0.00000) -- (7.8600,167.13000);
+\draw[color of colormap={988}, line width=0.8pt] (7.9200,0.00000) -- (7.9200,166.86000);
+\draw[color of colormap={987}, line width=0.8pt] (7.9800,0.00000) -- (7.9800,166.59000);
+\draw[color of colormap={985}, line width=0.8pt] (8.0400,0.00000) -- (8.0400,166.32000);
+\draw[color of colormap={984}, line width=0.8pt] (8.1000,0.00000) -- (8.1000,166.05000);
+\draw[color of colormap={982}, line width=0.8pt] (8.1600,0.00000) -- (8.1600,165.78000);
+\draw[color of colormap={980}, line width=0.8pt] (8.2200,0.00000) -- (8.2200,165.51000);
+\draw[color of colormap={979}, line width=0.8pt] (8.2800,0.00000) -- (8.2800,165.24000);
+\draw[color of colormap={977}, line width=0.8pt] (8.3400,0.00000) -- (8.3400,164.97000);
+\draw[color of colormap={976}, line width=0.8pt] (8.4000,0.00000) -- (8.4000,164.70000);
+\draw[color of colormap={974}, line width=0.8pt] (8.4600,0.00000) -- (8.4600,164.43000);
+\draw[color of colormap={972}, line width=0.8pt] (8.5200,0.00000) -- (8.5200,164.16000);
+\draw[color of colormap={971}, line width=0.8pt] (8.5800,0.00000) -- (8.5800,163.89000);
+\draw[color of colormap={969}, line width=0.8pt] (8.6400,0.00000) -- (8.6400,163.62000);
+\draw[color of colormap={968}, line width=0.8pt] (8.7000,0.00000) -- (8.7000,163.35000);
+\draw[color of colormap={966}, line width=0.8pt] (8.7600,0.00000) -- (8.7600,163.08000);
+\draw[color of colormap={964}, line width=0.8pt] (8.8200,0.00000) -- (8.8200,162.81000);
+\draw[color of colormap={963}, line width=0.8pt] (8.8800,0.00000) -- (8.8800,162.54000);
+\draw[color of colormap={961}, line width=0.8pt] (8.9400,0.00000) -- (8.9400,162.27000);
+\draw[color of colormap={960}, line width=0.8pt] (9.0000,0.00000) -- (9.0000,162.00000);
+\draw[color of colormap={955}, line width=0.8pt] (9.0600,0.00000) -- (9.0600,161.19000);
+\draw[color of colormap={950}, line width=0.8pt] (9.1200,0.00000) -- (9.1200,160.38000);
+\draw[color of colormap={945}, line width=0.8pt] (9.1800,0.00000) -- (9.1800,159.57000);
+\draw[color of colormap={940}, line width=0.8pt] (9.2400,0.00000) -- (9.2400,158.76000);
+\draw[color of colormap={936}, line width=0.8pt] (9.3000,0.00000) -- (9.3000,157.95000);
+\draw[color of colormap={931}, line width=0.8pt] (9.3600,0.00000) -- (9.3600,157.14000);
+\draw[color of colormap={926}, line width=0.8pt] (9.4200,0.00000) -- (9.4200,156.33000);
+\draw[color of colormap={921}, line width=0.8pt] (9.4800,0.00000) -- (9.4800,155.52000);
+\draw[color of colormap={916}, line width=0.8pt] (9.5400,0.00000) -- (9.5400,154.71000);
+\draw[color of colormap={912}, line width=0.8pt] (9.6000,0.00000) -- (9.6000,153.90000);
+\draw[color of colormap={907}, line width=0.8pt] (9.6600,0.00000) -- (9.6600,153.09000);
+\draw[color of colormap={902}, line width=0.8pt] (9.7200,0.00000) -- (9.7200,152.28000);
+\draw[color of colormap={897}, line width=0.8pt] (9.7800,0.00000) -- (9.7800,151.47000);
+\draw[color of colormap={892}, line width=0.8pt] (9.8400,0.00000) -- (9.8400,150.66000);
+\draw[color of colormap={888}, line width=0.8pt] (9.9000,0.00000) -- (9.9000,149.85000);
+\draw[color of colormap={883}, line width=0.8pt] (9.9600,0.00000) -- (9.9600,149.04000);
+\draw[color of colormap={878}, line width=0.8pt] (10.0200,0.00000) -- (10.0200,148.23000);
+\draw[color of colormap={873}, line width=0.8pt] (10.0800,0.00000) -- (10.0800,147.42000);
+\draw[color of colormap={868}, line width=0.8pt] (10.1400,0.00000) -- (10.1400,146.61000);
+\draw[color of colormap={864}, line width=0.8pt] (10.2000,0.00000) -- (10.2000,145.80000);
+\draw[color of colormap={859}, line width=0.8pt] (10.2600,0.00000) -- (10.2600,144.99000);
+\draw[color of colormap={854}, line width=0.8pt] (10.3200,0.00000) -- (10.3200,144.18000);
+\draw[color of colormap={849}, line width=0.8pt] (10.3800,0.00000) -- (10.3800,143.37000);
+\draw[color of colormap={844}, line width=0.8pt] (10.4400,0.00000) -- (10.4400,142.56000);
+\draw[color of colormap={840}, line width=0.8pt] (10.5000,0.00000) -- (10.5000,141.75000);
+\draw[color of colormap={832}, line width=0.8pt] (10.5600,0.00000) -- (10.5600,140.40000);
+\draw[color of colormap={824}, line width=0.8pt] (10.6200,0.00000) -- (10.6200,139.05000);
+\draw[color of colormap={816}, line width=0.8pt] (10.6800,0.00000) -- (10.6800,137.70000);
+\draw[color of colormap={807}, line width=0.8pt] (10.7400,0.00000) -- (10.7400,136.35000);
+\draw[color of colormap={800}, line width=0.8pt] (10.8000,0.00000) -- (10.8000,135.00000);
+\draw[color of colormap={792}, line width=0.8pt] (10.8600,0.00000) -- (10.8600,133.65000);
+\draw[color of colormap={784}, line width=0.8pt] (10.9200,0.00000) -- (10.9200,132.30000);
+\draw[color of colormap={775}, line width=0.8pt] (10.9800,0.00000) -- (10.9800,130.95000);
+\draw[color of colormap={768}, line width=0.8pt] (11.0400,0.00000) -- (11.0400,129.60000);
+\draw[color of colormap={760}, line width=0.8pt] (11.1000,0.00000) -- (11.1000,128.25000);
+\draw[color of colormap={752}, line width=0.8pt] (11.1600,0.00000) -- (11.1600,126.90000);
+\draw[color of colormap={744}, line width=0.8pt] (11.2200,0.00000) -- (11.2200,125.55000);
+\draw[color of colormap={736}, line width=0.8pt] (11.2800,0.00000) -- (11.2800,124.20000);
+\draw[color of colormap={728}, line width=0.8pt] (11.3400,0.00000) -- (11.3400,122.85000);
+\draw[color of colormap={720}, line width=0.8pt] (11.4000,0.00000) -- (11.4000,121.50000);
+\draw[color of colormap={712}, line width=0.8pt] (11.4600,0.00000) -- (11.4600,120.15000);
+\draw[color of colormap={704}, line width=0.8pt] (11.5200,0.00000) -- (11.5200,118.80000);
+\draw[color of colormap={696}, line width=0.8pt] (11.5800,0.00000) -- (11.5800,117.45000);
+\draw[color of colormap={688}, line width=0.8pt] (11.6400,0.00000) -- (11.6400,116.10000);
+\draw[color of colormap={680}, line width=0.8pt] (11.7000,0.00000) -- (11.7000,114.75000);
+\draw[color of colormap={672}, line width=0.8pt] (11.7600,0.00000) -- (11.7600,113.40000);
+\draw[color of colormap={664}, line width=0.8pt] (11.8200,0.00000) -- (11.8200,112.05000);
+\draw[color of colormap={656}, line width=0.8pt] (11.8800,0.00000) -- (11.8800,110.70000);
+\draw[color of colormap={648}, line width=0.8pt] (11.9400,0.00000) -- (11.9400,109.35000);
+\draw[color of colormap={640}, line width=0.8pt] (12.0000,0.00000) -- (12.0000,108.00000);
+\draw[color of colormap={628}, line width=0.8pt] (12.0600,0.00000) -- (12.0600,106.11000);
+\draw[color of colormap={617}, line width=0.8pt] (12.1200,0.00000) -- (12.1200,104.22000);
+\draw[color of colormap={606}, line width=0.8pt] (12.1800,0.00000) -- (12.1800,102.33000);
+\draw[color of colormap={595}, line width=0.8pt] (12.2400,0.00000) -- (12.2400,100.44000);
+\draw[color of colormap={584}, line width=0.8pt] (12.3000,0.00000) -- (12.3000,98.55000);
+\draw[color of colormap={572}, line width=0.8pt] (12.3600,0.00000) -- (12.3600,96.66000);
+\draw[color of colormap={561}, line width=0.8pt] (12.4200,0.00000) -- (12.4200,94.77000);
+\draw[color of colormap={550}, line width=0.8pt] (12.4800,0.00000) -- (12.4800,92.88000);
+\draw[color of colormap={539}, line width=0.8pt] (12.5400,0.00000) -- (12.5400,90.99000);
+\draw[color of colormap={527}, line width=0.8pt] (12.6000,0.00000) -- (12.6000,89.10000);
+\draw[color of colormap={516}, line width=0.8pt] (12.6600,0.00000) -- (12.6600,87.21000);
+\draw[color of colormap={505}, line width=0.8pt] (12.7200,0.00000) -- (12.7200,85.32000);
+\draw[color of colormap={494}, line width=0.8pt] (12.7800,0.00000) -- (12.7800,83.43000);
+\draw[color of colormap={483}, line width=0.8pt] (12.8400,0.00000) -- (12.8400,81.54000);
+\draw[color of colormap={472}, line width=0.8pt] (12.9000,0.00000) -- (12.9000,79.65000);
+\draw[color of colormap={460}, line width=0.8pt] (12.9600,0.00000) -- (12.9600,77.76000);
+\draw[color of colormap={449}, line width=0.8pt] (13.0200,0.00000) -- (13.0200,75.87000);
+\draw[color of colormap={438}, line width=0.8pt] (13.0800,0.00000) -- (13.0800,73.98000);
+\draw[color of colormap={427}, line width=0.8pt] (13.1400,0.00000) -- (13.1400,72.09000);
+\draw[color of colormap={416}, line width=0.8pt] (13.2000,0.00000) -- (13.2000,70.20000);
+\draw[color of colormap={404}, line width=0.8pt] (13.2600,0.00000) -- (13.2600,68.31000);
+\draw[color of colormap={393}, line width=0.8pt] (13.3200,0.00000) -- (13.3200,66.42000);
+\draw[color of colormap={382}, line width=0.8pt] (13.3800,0.00000) -- (13.3800,64.53000);
+\draw[color of colormap={371}, line width=0.8pt] (13.4400,0.00000) -- (13.4400,62.64000);
+\draw[color of colormap={360}, line width=0.8pt] (13.5000,0.00000) -- (13.5000,60.75000);
+\draw[color of colormap={345}, line width=0.8pt] (13.5600,0.00000) -- (13.5600,58.32000);
+\draw[color of colormap={331}, line width=0.8pt] (13.6200,0.00000) -- (13.6200,55.89000);
+\draw[color of colormap={316}, line width=0.8pt] (13.6800,0.00000) -- (13.6800,53.46000);
+\draw[color of colormap={302}, line width=0.8pt] (13.7400,0.00000) -- (13.7400,51.03000);
+\draw[color of colormap={288}, line width=0.8pt] (13.8000,0.00000) -- (13.8000,48.60000);
+\draw[color of colormap={273}, line width=0.8pt] (13.8600,0.00000) -- (13.8600,46.17000);
+\draw[color of colormap={259}, line width=0.8pt] (13.9200,0.00000) -- (13.9200,43.74000);
+\draw[color of colormap={244}, line width=0.8pt] (13.9800,0.00000) -- (13.9800,41.31000);
+\draw[color of colormap={230}, line width=0.8pt] (14.0400,0.00000) -- (14.0400,38.88000);
+\draw[color of colormap={216}, line width=0.8pt] (14.1000,0.00000) -- (14.1000,36.45000);
+\draw[color of colormap={201}, line width=0.8pt] (14.1600,0.00000) -- (14.1600,34.02000);
+\draw[color of colormap={187}, line width=0.8pt] (14.2200,0.00000) -- (14.2200,31.59000);
+\draw[color of colormap={172}, line width=0.8pt] (14.2800,0.00000) -- (14.2800,29.16000);
+\draw[color of colormap={158}, line width=0.8pt] (14.3400,0.00000) -- (14.3400,26.73000);
+\draw[color of colormap={144}, line width=0.8pt] (14.4000,0.00000) -- (14.4000,24.30000);
+\draw[color of colormap={129}, line width=0.8pt] (14.4600,0.00000) -- (14.4600,21.87000);
+\draw[color of colormap={115}, line width=0.8pt] (14.5200,0.00000) -- (14.5200,19.44000);
+\draw[color of colormap={100}, line width=0.8pt] (14.5800,0.00000) -- (14.5800,17.01000);
+\draw[color of colormap={86}, line width=0.8pt] (14.6400,0.00000) -- (14.6400,14.58000);
+\draw[color of colormap={72}, line width=0.8pt] (14.7000,0.00000) -- (14.7000,12.15000);
+\draw[color of colormap={57}, line width=0.8pt] (14.7600,0.00000) -- (14.7600,9.72000);
+\draw[color of colormap={43}, line width=0.8pt] (14.8200,0.00000) -- (14.8200,7.29000);
+\draw[color of colormap={28}, line width=0.8pt] (14.8800,0.00000) -- (14.8800,4.86000);
+\draw[color of colormap={14}, line width=0.8pt] (14.9400,0.00000) -- (14.9400,2.43000);
+\draw[color of colormap={0}, line width=0.8pt] (15.0000,0.00000) -- (15.0000,0.00000);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Bending Moment Diagram}
+\label{fig:bmd}
+\end{figure}
+
+\end{document}
